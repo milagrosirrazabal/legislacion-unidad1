@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Legislación Profesional · Unidad I — El Derecho</title>
+<style>
+  :root{
+    --bg:#0f1420;
+    --bg2:#151d2e;
+    --card:#1b2436;
+    --card2:#222d44;
+    --ink:#e8edf7;
+    --muted:#9fb0cc;
+    --line:#2c3852;
+    --accent:#6aa8ff;
+    --accent2:#7ee0c0;
+    --gold:#f2c66d;
+    --violet:#b79cff;
+    --rose:#ff9db4;
+    --shadow:0 10px 30px rgba(0,0,0,.35);
+    --radius:16px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;font-family:"Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;
+    background:radial-gradient(1200px 800px at 80% -10%,#1c2740 0,transparent 60%),
+               radial-gradient(1000px 700px at -10% 10%,#182238 0,transparent 55%),
+               var(--bg);
+    color:var(--ink);line-height:1.65;
+  }
+  a{color:var(--accent);text-decoration:none}
+
+  /* Layout */
+  .wrap{display:grid;grid-template-columns:280px 1fr;max-width:1400px;margin:0 auto}
+  .sidebar{
+    position:sticky;top:0;align-self:start;height:100vh;overflow-y:auto;
+    padding:22px 18px;border-right:1px solid var(--line);background:rgba(15,20,32,.6);backdrop-filter:blur(6px)
+  }
+  .sidebar h2{font-size:.78rem;text-transform:uppercase;letter-spacing:.14em;color:var(--muted);margin:18px 6px 8px}
+  .nav a{display:block;padding:8px 12px;border-radius:10px;color:var(--muted);font-size:.92rem;transition:.15s}
+  .nav a:hover{background:var(--card);color:var(--ink)}
+  .nav a.active{background:linear-gradient(90deg,rgba(106,168,255,.22),transparent);color:#fff;border-left:3px solid var(--accent)}
+  .content{padding:38px 46px 120px;max-width:920px}
+
+  /* Progress */
+  .progress-wrap{position:fixed;top:0;left:0;right:0;height:4px;background:transparent;z-index:50}
+  .progress-bar{height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--accent2));transition:width .1s}
+
+  /* Header */
+  .hero{margin-bottom:8px}
+  .kicker{color:var(--accent2);font-weight:700;letter-spacing:.16em;text-transform:uppercase;font-size:.75rem}
+  h1{font-size:2.3rem;line-height:1.15;margin:.2em 0 .1em;background:linear-gradient(90deg,#fff,#bcd3ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .lede{color:var(--muted);font-size:1.05rem}
+
+  section{scroll-margin-top:20px;padding:34px 0;border-top:1px solid var(--line)}
+  section:first-of-type{border-top:none}
+  h2.sec{font-size:1.55rem;margin:0 0 .1em;display:flex;align-items:center;gap:12px}
+  h2.sec .num{font-size:.9rem;background:var(--card2);color:var(--accent2);border:1px solid var(--line);border-radius:8px;padding:2px 9px}
+  h3{font-size:1.15rem;margin:1.6em 0 .4em;color:#fff}
+  p{margin:.6em 0}
+
+  /* Cards */
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px 22px;margin:16px 0;box-shadow:var(--shadow)}
+  .grid{display:grid;gap:14px}
+  .grid.g2{grid-template-columns:1fr 1fr}
+  .grid.g3{grid-template-columns:repeat(3,1fr)}
+
+  /* Callouts */
+  .callout{border-radius:14px;padding:16px 18px;margin:16px 0;border:1px solid var(--line);position:relative;padding-left:52px}
+  .callout .ic{position:absolute;left:16px;top:15px;font-size:1.3rem}
+  .callout.key{background:linear-gradient(180deg,rgba(242,198,109,.12),rgba(242,198,109,.03));border-color:rgba(242,198,109,.4)}
+  .callout.mem{background:linear-gradient(180deg,rgba(183,156,255,.13),rgba(183,156,255,.03));border-color:rgba(183,156,255,.4)}
+  .callout.tip{background:linear-gradient(180deg,rgba(126,224,192,.12),rgba(126,224,192,.03));border-color:rgba(126,224,192,.4)}
+  .callout.story{background:linear-gradient(180deg,rgba(255,157,180,.10),rgba(255,157,180,.03));border-color:rgba(255,157,180,.35)}
+  .callout b{color:#fff}
+  .tag{display:inline-block;font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:2px 9px;border-radius:999px;margin-bottom:6px}
+  .tag.key{background:rgba(242,198,109,.18);color:var(--gold)}
+  .tag.mem{background:rgba(183,156,255,.18);color:var(--violet)}
+  .tag.tip{background:rgba(126,224,192,.16);color:var(--accent2)}
+  .tag.story{background:rgba(255,157,180,.16);color:var(--rose)}
+
+  /* Accordion */
+  details{background:var(--card);border:1px solid var(--line);border-radius:12px;margin:10px 0;overflow:hidden}
+  details[open]{background:var(--card2)}
+  summary{cursor:pointer;padding:14px 18px;font-weight:600;list-style:none;display:flex;justify-content:space-between;align-items:center;color:#fff}
+  summary::-webkit-details-marker{display:none}
+  summary .chev{transition:.2s;color:var(--accent)}
+  details[open] summary .chev{transform:rotate(90deg)}
+  .details-body{padding:0 18px 16px}
+
+  /* Etymology chips */
+  .etym{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0}
+  .chip{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-size:.9rem}
+  .chip b{color:var(--accent2)}
+  .arrow{display:flex;align-items:center;color:var(--muted);font-size:1.3rem}
+
+  /* Pyramid */
+  .pyramid{display:flex;flex-direction:column;align-items:center;gap:8px;margin:22px 0}
+  .tier{color:#0f1420;font-weight:700;text-align:center;border-radius:10px;padding:12px 10px;box-shadow:var(--shadow);cursor:default;transition:.18s;position:relative}
+  .tier:hover{transform:translateY(-2px) scale(1.01)}
+  .tier small{display:block;font-weight:600;color:rgba(15,20,32,.7);font-size:.72rem}
+  .t1{width:44%;background:linear-gradient(90deg,#f2c66d,#ffdf9e)}
+  .t2{width:54%;background:linear-gradient(90deg,#7ee0c0,#a7f0da)}
+  .t3{width:64%;background:linear-gradient(90deg,#6aa8ff,#9cc6ff)}
+  .t4{width:74%;background:linear-gradient(90deg,#b79cff,#d2c2ff)}
+  .t5{width:84%;background:linear-gradient(90deg,#ff9db4,#ffc2d0)}
+  .t6{width:94%;background:linear-gradient(90deg,#c7d0e0,#e6ecf6)}
+
+  /* Branch tree */
+  .tree{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:16px 0}
+  .branch{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+  .branch h4{margin:0 0 4px;font-size:1.05rem}
+  .branch.pub h4{color:var(--accent)}
+  .branch.priv h4{color:var(--accent2)}
+  .branch ul{margin:8px 0 0;padding-left:0;list-style:none}
+  .branch li{padding:7px 0;border-bottom:1px dashed var(--line);font-size:.9rem}
+  .branch li:last-child{border-bottom:none}
+  .branch li b{color:#fff}
+
+  /* Comparison table */
+  table{width:100%;border-collapse:collapse;margin:14px 0;font-size:.92rem;background:var(--card);border-radius:12px;overflow:hidden;border:1px solid var(--line)}
+  th,td{padding:12px 14px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+  th{background:var(--card2);color:var(--accent2);font-size:.82rem;text-transform:uppercase;letter-spacing:.05em}
+  tr:last-child td{border-bottom:none}
+
+  /* Decrees cards */
+  .deck{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .dcard{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;border-top:4px solid var(--accent)}
+  .dcard:nth-child(2){border-top-color:var(--accent2)}
+  .dcard:nth-child(3){border-top-color:var(--violet)}
+  .dcard:nth-child(4){border-top-color:var(--rose)}
+  .dcard h4{margin:0 0 6px}
+
+  /* Quiz self-check */
+  .flip{perspective:1000px}
+  .fc{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:10px 0;cursor:pointer}
+  .fc .q{font-weight:600;color:#fff}
+  .fc .a{max-height:0;overflow:hidden;transition:.3s;color:var(--accent2)}
+  .fc.open .a{max-height:260px;margin-top:8px}
+  .fc .hint{color:var(--muted);font-size:.8rem}
+
+  .foot{color:var(--muted);font-size:.85rem;text-align:center;padding:30px 0 10px;border-top:1px solid var(--line);margin-top:20px}
+  .backtop{position:fixed;right:22px;bottom:22px;background:var(--accent);color:#0f1420;font-weight:700;border:none;border-radius:50%;width:48px;height:48px;font-size:1.2rem;cursor:pointer;box-shadow:var(--shadow);opacity:0;pointer-events:none;transition:.25s}
+  .backtop.show{opacity:1;pointer-events:auto}
+
+  @media(max-width:880px){
+    .wrap{grid-template-columns:1fr}
+    .sidebar{display:none}
+    .content{padding:24px 18px 100px}
+    .grid.g2,.grid.g3,.tree,.deck{grid-template-columns:1fr}
+    h1{font-size:1.7rem}
+  }
+</style>
+</head>
+<body>
+<div class="progress-wrap"><div class="progress-bar" id="pbar"></div></div>
+
+<div class="wrap">
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="kicker">Legislación Profesional</div>
+    <div style="font-weight:700;font-size:1.05rem;margin-top:4px">Unidad I — El Derecho</div>
+    <nav class="nav" id="nav">
+      <h2>Índice</h2>
+      <a href="#intro">Cómo estudiar esto</a>
+      <a href="#concepto">1 · Concepto de Derecho</a>
+      <a href="#etimologia">2 · Etimología</a>
+      <a href="#analogados">3 · Los 5 significados</a>
+      <a href="#utilidad">4 · Derecho y sociedad</a>
+      <a href="#natural-positivo">5 · Natural vs. Positivo</a>
+      <a href="#publico-privado">6 · Público vs. Privado</a>
+      <a href="#fuentes">7 · Fuentes del Derecho</a>
+      <a href="#normas">8 · Normas jurídicas</a>
+      <a href="#piramide">9 · Pirámide de Kelsen</a>
+      <a href="#constitucion">10 · Constitución Nacional</a>
+      <a href="#ley">11 · La Ley y su sanción</a>
+      <a href="#decretos">12 · Decretos, resoluciones</a>
+      <a href="#control">13 · Control de constitucionalidad</a>
+      <a href="#repaso">✦ Repaso relámpago</a>
+    </nav>
+  </aside>
+
+  <!-- CONTENT -->
+  <main class="content">
+    <div class="hero" id="intro">
+      <div class="kicker">Guía de estudio interactiva</div>
+      <h1>El Derecho</h1>
+      <p class="lede">Todo lo esencial de la Unidad I, organizado con esquemas visuales, resúmenes y reglas para memorizar. Andá tocando las tarjetas y desplegando los detalles: activar la información se recuerda mejor que solo leerla.</p>
+
+      <div class="callout tip">
+        <span class="ic">🧠</span>
+        <span class="tag tip">Cómo usar esta guía</span><br>
+        <b>Codificación dual:</b> cada tema tiene un esquema visual + su explicación. <b>Fragmentación (chunking):</b> el material está partido en bloques cortos. <b>Elaboración:</b> antes de abrir cada "detalle", intentá responderlo vos. <b>Autoexplicación:</b> al final hay un repaso relámpago para chequear qué te quedó.
+      </div>
+    </div>
+
+    <!-- 1 CONCEPTO -->
+    <section id="concepto">
+      <h2 class="sec"><span class="num">01</span>El concepto de Derecho</h2>
+      <p>No es posible dar una definición única y original del Derecho: hay que analizar las que ya existen. Casi todas destacan su aspecto <b>normativo o preceptivo</b>, que es "el más visible" (Graneris) porque hoy se cristalizó en miles de fórmulas recogidas en Códigos.</p>
+
+      <div class="callout key">
+        <span class="ic">📌</span>
+        <span class="tag key">Definición clásica · Capitant</span><br>
+        El Derecho es un <b>conjunto de normas provistas de sanciones</b> que rigen las relaciones de los hombres en sociedad.
+      </div>
+
+      <p>Pero la definición es más rica: "derecho" es un <b>término y concepto análogo</b>, es decir, tiene varios significados distintos entre sí pero vinculados. Hay un <b>analogado principal</b> ("lo justo") y varios <b>secundarios</b>.</p>
+
+      <div class="callout mem">
+        <span class="ic">🔑</span>
+        <span class="tag mem">Idea ancla</span><br>
+        Si te quedás con una sola cosa: <b>"Derecho" no significa una cosa, sino varias emparentadas.</b> El corazón es <b>lo justo</b>; de ahí se derivan la norma y la facultad.
+      </div>
+    </section>
+
+    <!-- 2 ETIMOLOGIA -->
+    <section id="etimologia">
+      <h2 class="sec"><span class="num">02</span>Etimología: de dónde viene la palabra</h2>
+      <p>Aunque los romanos usaban <i>jus</i>, la palabra castellana <b>derecho</b> viene del latín <i>directus</i> ("lo dirigido"), del verbo <i>dirigere</i> = dirigir, con idea de <b>movimiento hacia un punto, sin desviación</b>.</p>
+
+      <div class="etym">
+        <div class="chip"><b>dirigo / dirigere</b><br><small>dirigir, ordenar, guiar</small></div>
+        <div class="arrow">→</div>
+        <div class="chip"><b>directus</b><br><small>"lo dirigido / directo"</small></div>
+        <div class="arrow">→</div>
+        <div class="chip"><b>rectum / rectus</b><br><small>"lo recto", y por derivación "lo justo"</small></div>
+        <div class="arrow">→</div>
+        <div class="chip"><b>DERECHO</b><br><small>rectitud, sin desviación</small></div>
+      </div>
+
+      <div class="callout mem">
+        <span class="ic">🧷</span>
+        <span class="tag mem">Regla mnemotécnica</span><br>
+        <b>DIRECTUS = "en línea recta"</b>. Pensá en una flecha 🏹 que va derecho al blanco: eso es "lo dirigido, lo recto, lo justo". En casi todas las lenguas occidentales la palabra encierra la idea de <b>rectitud</b>.
+      </div>
+
+      <div class="callout story">
+        <span class="ic">🏛️</span>
+        <span class="tag story">Ojo con esto</span><br>
+        Los romanos <b>no</b> decían <i>directus</i> sino <b><i>jus</i></b>, raíz de todo lo vinculado con la <b>justicia</b> y lo justo. Dato típico de examen.
+      </div>
+
+      <details>
+        <summary>Definición semántica (Diccionario RAE) <span class="chev">›</span></summary>
+        <div class="details-body">
+          <p>El diccionario recoge un sentido múltiple, jurídico y no jurídico:</p>
+          <ul>
+            <li>"Recto, igual, seguido, sin torcerse a un lado ni a otro."</li>
+            <li>"Justo, fundado, razonable, legítimo."</li>
+            <li>"Facultad natural del hombre para hacer legítimamente lo que conduce a los fines de su vida."</li>
+            <li>"Facultad de hacer o exigir todo aquello que la ley establece en nuestro favor."</li>
+            <li>"Conjunto de principios, preceptos y reglas a que están sometidas las relaciones humanas."</li>
+          </ul>
+        </div>
+      </details>
+
+      <details>
+        <summary>Definición contextual (Santo Tomás de Aquino) <span class="chev">›</span></summary>
+        <div class="details-body">
+          <p>Presenta el derecho como <b>"lo justo", "la propia cosa justa", "lo ajustado a otro según cierto tipo de igualdad"</b>.</p>
+          <p>Y con la analogía de la <b>"medicina"</b>: primero significó el <i>medicamento</i>, después el <i>arte de curar</i>. Igual "derecho" primero fue <b>la cosa justa</b>, luego <b>el arte de discernir lo justo</b>, luego <b>el lugar</b> donde se otorga, y finalmente <b>la sentencia</b> del juez.</p>
+        </div>
+      </details>
+    </section>
+
+    <!-- 3 ANALOGADOS -->
+    <section id="analogados">
+      <h2 class="sec"><span class="num">03</span>Los 5 significados de "Derecho"</h2>
+      <p>Por ser término análogo, "derecho" tiene cinco acepciones jurídicas. Las <b>tres primeras</b> forman el núcleo del concepto.</p>
+
+      <div class="grid g2">
+        <div class="card" style="border-left:4px solid var(--gold)">
+          <b style="color:var(--gold)">① Lo justo</b> <span style="color:var(--muted)">(analogado principal)</span>
+          <p style="margin:.4em 0 0">La propia cosa justa: dar a otro lo que le es debido. Objeto de la virtud de la justicia.</p>
+        </div>
+        <div class="card" style="border-left:4px solid var(--accent2)">
+          <b style="color:var(--accent2)">② Derecho objetivo</b>
+          <p style="margin:.4em 0 0">La <b>norma</b> o conjunto de normas jurídicas que regulan la vida en sociedad.</p>
+        </div>
+        <div class="card" style="border-left:4px solid var(--accent)">
+          <b style="color:var(--accent)">③ Derecho subjetivo</b>
+          <p style="margin:.4em 0 0">La <b>facultad, potestad o poder</b> que cada uno tiene sobre lo suyo o lo que le es debido.</p>
+        </div>
+        <div class="card" style="border-left:4px solid var(--violet)">
+          <b style="color:var(--violet)">④ El saber del jurista</b>
+          <p style="margin:.4em 0 0">El conjunto de conocimientos propios de quien estudia el Derecho.</p>
+        </div>
+        <div class="card" style="border-left:4px solid var(--rose)">
+          <b style="color:var(--rose)">⑤ El tribunal</b>
+          <p style="margin:.4em 0 0">El sitio donde se otorga el derecho, donde se "comparece a derecho".</p>
+        </div>
+        <div class="callout mem" style="margin:0">
+          <span class="ic">🧷</span>
+          <span class="tag mem">Truco</span><br>
+          <b>"Justo, Norma, Poder, Saber, Sitio"</b>. El núcleo son los 3 primeros: <b>lo justo</b>, y dentro de él la <b>norma</b> y la <b>potestad</b>.
+        </div>
+      </div>
+    </section>
+
+    <!-- 4 UTILIDAD -->
+    <section id="utilidad">
+      <h2 class="sec"><span class="num">04</span>El Derecho ordena la vida social</h2>
+      <p>El ser humano es un ser social. <b>Aristóteles</b> (en su <i>Política</i>) decía que quien puede vivir solo y no necesita de los demás <b>no es un hombre: o es una bestia o es un dios</b>. Cada día realizamos actos jurídicos: tomar un colectivo, comprar algo, convivir con vecinos, ser padre o cónyuge.</p>
+
+      <div class="callout story">
+        <span class="ic">🏝️</span>
+        <span class="tag story">Analogía para recordar: Robinson Crusoe</span><br>
+        Solo en la isla, Crusoe <b>no podía ejercer derechos</b>: no había con quién vincularse. Recién cuando apareció <b>Viernes</b> se abrió su "mundo jurídico". <b>Moraleja:</b> el Derecho supone <b>alteridad</b> — un <i>alter</i>, un "otro". Sin otro, no hay derecho.
+      </div>
+
+      <p>El Derecho ordena la vida social desde tres aspectos a la vez: concretando <b>lo justo</b>, a través de las <b>normas</b>, y respetando las <b>facultades</b> de cada uno.</p>
+    </section>
+
+    <!-- 5 NATURAL VS POSITIVO -->
+    <section id="natural-positivo">
+      <h2 class="sec"><span class="num">05</span>Primera gran división: Natural vs. Positivo</h2>
+
+      <div class="grid g2">
+        <div class="card">
+          <h3 style="margin-top:0;color:var(--accent2)">🌿 Derecho Natural</h3>
+          <p>Se funda en la <b>Ley Natural</b>: norma inscripta en el alma humana por el Creador (la "recta razón"), que <b>manda hacer el bien y evitar el mal</b>, dentro del Orden Natural del cosmos.</p>
+          <p style="margin-bottom:0"><b>3 inclinaciones esenciales:</b></p>
+          <ul style="margin-top:4px">
+            <li>Conservar la existencia</li>
+            <li>Conservar la especie</li>
+            <li>Perfeccionamiento intelectual, moral y espiritual</li>
+          </ul>
+          <p style="font-size:.88rem;color:var(--muted)">De ahí nacen derechos <b>primarios</b> (ej.: la vida) y <b>secundarios</b> (ej.: la propiedad privada).</p>
+        </div>
+        <div class="card">
+          <h3 style="margin-top:0;color:var(--accent)">📜 Derecho Positivo</h3>
+          <p>Es el derecho <b>normativo u objetivo</b>: el conjunto de normas creado ("<b>puesto</b>") por el ser humano. Del latín <i>positum</i> = "puesto".</p>
+          <p>Lo dicta la <b>autoridad competente</b> y <b>debe fundarse en el derecho natural</b> (o al menos no contradecirlo), so pena de ser <b>injusto e inválido</b>.</p>
+          <p style="font-size:.88rem;color:var(--muted);margin-bottom:0">Ejemplo neutro: da igual qué color del semáforo signifique "pare", eso es puro derecho positivo.</p>
+        </div>
+      </div>
+
+      <div class="callout key">
+        <span class="ic">⚖️</span>
+        <span class="tag key">La gran controversia</span><br>
+        <b>Iusnaturalistas:</b> existe un derecho natural, fundamento del positivo, al que este no puede oponerse.<br>
+        <b>Iuspositivistas:</b> solo vale la norma "puesta". Su máximo exponente es <b>Hans Kelsen</b> ("Teoría Pura del Derecho").
+      </div>
+
+      <div class="callout mem">
+        <span class="ic">🧷</span>
+        <span class="tag mem">Para no olvidar el argumento</span><br>
+        Si <b>solo</b> valiera lo "puesto" por el hombre, habría que aceptar como válidas <b>normas aberrantes</b> de regímenes totalitarios solo por haber sido sancionadas. Por eso el positivo <b>no puede</b> contrariar al natural. <i>Positum = puesto</i>.
+      </div>
+    </section>
+
+    <!-- 6 PUBLICO VS PRIVADO -->
+    <section id="publico-privado">
+      <h2 class="sec"><span class="num">06</span>Segunda gran división: Público vs. Privado</h2>
+      <p>El derecho positivo se divide según <b>la participación del Estado</b> en la relación jurídica.</p>
+
+      <div class="callout tip">
+        <span class="ic">🔍</span>
+        <span class="tag tip">Criterio clave</span><br>
+        ¿El <b>Estado</b> (nacional, provincial o municipal) es parte del vínculo? → <b>Derecho Público</b>. ¿La relación es solo entre particulares? → <b>Derecho Privado</b>.
+      </div>
+
+      <div class="tree">
+        <div class="branch pub">
+          <h4>🏛️ Derecho PÚBLICO</h4>
+          <small style="color:var(--muted)">El Estado es parte</small>
+          <ul>
+            <li><b>Constitucional</b> — supremacía de la CN, derechos y organización del Estado.</li>
+            <li><b>Administrativo</b> — administración del Estado y su relación con particulares.</li>
+            <li><b>Tributario / Fiscal</b> — creación y percepción de impuestos.</li>
+            <li><b>Penal</b> — persecución de delitos y sanciones.</li>
+            <li><b>Procesal</b> — procedimientos ante los tribunales.</li>
+            <li><b>Internacional Público</b> — relaciones entre países.</li>
+          </ul>
+        </div>
+        <div class="branch priv">
+          <h4>🤝 Derecho PRIVADO</h4>
+          <small style="color:var(--muted)">Solo particulares</small>
+          <ul>
+            <li><b>Civil</b> — el derecho "madre" (acto jurídico, obligaciones, contratos, reales, familia, sucesorio).</li>
+            <li><b>Comercial</b> — actos de comercio; incluye societario, seguros, quiebras.</li>
+            <li><b>del Trabajo</b> — empleador y trabajador dependiente (individual y colectivo).</li>
+            <li><b>Recursos Naturales</b> — agrario, minero, hidrocarburos.</li>
+            <li><b>Internacional Privado</b> — relaciones entre ciudadanos de distintos países.</li>
+          </ul>
+        </div>
+      </div>
+      <p style="font-size:.88rem;color:var(--muted)">Zona gris en debate: el <b>Derecho Ambiental</b> (si es o no rama autónoma).</p>
+    </section>
+
+    <!-- 7 FUENTES -->
+    <section id="fuentes">
+      <h2 class="sec"><span class="num">07</span>Fuentes del Derecho</h2>
+      <p>"Fuentes" es una expresión figurada: en rigor son <b>medios de expresión</b> del derecho (su origen real son los <b>principios jurídicos</b>).</p>
+
+      <div class="grid g2">
+        <div class="card">
+          <h3 style="margin-top:0">🌊 Fuentes materiales</h3>
+          <p style="margin-bottom:0">Realidades que <b>inspiran</b> el derecho: factores políticos, morales, sociales, económicos, técnicos o religiosos. Ej.: el interés social en que se sancione una ley de alquileres o de divorcio.</p>
+        </div>
+        <div class="card">
+          <h3 style="margin-top:0">📐 Fuentes formales</h3>
+          <p>Los medios concretos por los que <b>se expresa</b> el derecho. Hoy son <b>cuatro</b>:</p>
+          <ol style="margin:0">
+            <li><b>La ley</b> (norma general)</li>
+            <li><b>La costumbre</b></li>
+            <li><b>La jurisprudencia</b></li>
+            <li><b>La doctrina</b> de los autores</li>
+          </ol>
+        </div>
+      </div>
+
+      <div class="callout mem">
+        <span class="ic">🧷</span>
+        <span class="tag mem">Mnemotecnia de las 4 fuentes formales</span><br>
+        <b>"L-C-J-D"</b> → <b>L</b>ey · <b>C</b>ostumbre · <b>J</b>urisprudencia · <b>D</b>octrina. Frase gancho: <i>"<b>L</b>os <b>C</b>hicos <b>J</b>uegan <b>D</b>erecho"</i>.
+      </div>
+
+      <details>
+        <summary>La Ley — la fuente más importante <span class="chev">›</span></summary>
+        <div class="details-body">
+          <p><b>Definición de Santo Tomás:</b> "precepto racional, ordenado al bien común, promulgado por quien tiene a su cargo el cuidado de la comunidad".</p>
+          <p>Desglose: <b>precepto racional</b> (no capricho) · <b>al bien común</b> (no bienes particulares) · <b>promulgado por autoridad legítima</b> (no un gobernante ilegal).</p>
+        </div>
+      </details>
+      <details>
+        <summary>La Costumbre <span class="chev">›</span></summary>
+        <div class="details-body">
+          <p>Modo de obrar de un grupo, <b>sostenido en el tiempo</b>, con <b>intención de generar derechos y obligaciones</b>. Muy usada en derecho comercial. Requiere conciencia de estar actuando conforme a derecho (no es solo hábito).</p>
+        </div>
+      </details>
+      <details>
+        <summary>La Jurisprudencia — la 2ª más importante <span class="chev">›</span></summary>
+        <div class="details-body">
+          <p>Doctrina que emana de las <b>sentencias de los tribunales</b> al interpretar los institutos jurídicos en casos concretos. Especial peso: los fallos de la <b>Corte Suprema de Justicia de la Nación</b>. De nada sirve un buen sistema normativo si quien aplica las normas no da a cada uno lo suyo.</p>
+        </div>
+      </details>
+      <details>
+        <summary>La Doctrina de los autores <span class="chev">›</span></summary>
+        <div class="details-body">
+          <p>Opiniones de juristas, <b>sin obligatoriedad</b> y sin autoridad pública. Útil para delinear los contornos de principios y disposiciones; sirve a los jueces y a la enseñanza.</p>
+        </div>
+      </details>
+    </section>
+
+    <!-- 8 NORMAS -->
+    <section id="normas">
+      <h2 class="sec"><span class="num">08</span>Normas jurídicas</h2>
+      <p>La norma es una <b>regla obligatoria</b> que ordena las conductas humanas en comunidad y en relación con otros; su observancia puede <b>exigirse coactivamente</b>.</p>
+
+      <div class="grid g2">
+        <div class="card"><b style="color:var(--accent2)">Imperativas</b><p style="margin:.3em 0 0">Ordenan lo que se <b>debe hacer</b>.</p></div>
+        <div class="card"><b style="color:var(--rose)">Prohibitivas</b><p style="margin:.3em 0 0">Obligan a <b>abstenerse</b> ("no hacer").</p></div>
+      </div>
+      <p>Siempre tienen carácter <b>general</b>: no se sancionan normas para una sola persona. Las normas individuales son las <b>sentencias</b> de los jueces.</p>
+
+      <table>
+        <tr><th>Sistema Continental / Europeo</th><th>Sistema Anglosajón / Difuso</th></tr>
+        <tr>
+          <td>Heredero del <b>Código Civil francés de 1804</b>. Muchas normas y códigos que buscan prever toda la realidad. Aplicación <b>silogística</b>. → Más <b>seguridad jurídica</b>. <b>Es el sistema argentino.</b></td>
+          <td>Reino Unido y EE.UU. Pocas leyes "marco"; pesa la <b>interpretación de los tribunales</b> (jurisprudencia). Más flexible para lo justo del caso, a costa de la seguridad jurídica. En Argentina se usa para el <b>derecho constitucional</b>.</td>
+        </tr>
+      </table>
+    </section>
+
+    <!-- 9 PIRAMIDE -->
+    <section id="piramide">
+      <h2 class="sec"><span class="num">09</span>La Pirámide de Kelsen</h2>
+      <p>Ideada por <b>Hans Kelsen</b>: representa la <b>jerarquía normativa</b>. En el vértice, la norma fundamental (la Constitución); al bajar, normas de menor jerarquía y aplicación más restringida.</p>
+
+      <div class="pyramid">
+        <div class="tier t1">1 · Constitución Nacional <small>+ Tratados del art. 75 inc. 22</small></div>
+        <div class="tier t2">2 · Tratados y normas internacionales <small>ej.: convenios de la OIT</small></div>
+        <div class="tier t3">3 · Leyes del Congreso Nacional <small>Poder Legislativo</small></div>
+        <div class="tier t4">4 · Decretos del Poder Ejecutivo (PEN) <small>Presidente</small></div>
+        <div class="tier t5">5 · Resoluciones de los Ministros <small>del PEN</small></div>
+        <div class="tier t6">6 · Disposiciones de los Secretarios <small>de los ministerios</small></div>
+      </div>
+
+      <div class="callout key">
+        <span class="ic">⚖️</span>
+        <span class="tag key">Regla de oro</span><br>
+        Una norma de grado <b>inferior no puede contradecir</b> a una superior: si lo hace, es <b>inconstitucional</b>. Base normativa: <b>arts. 28, 31 y 75 inc. 22 CN</b>. Ej.: una ley no puede abolir el derecho de propiedad (art. 17 CN); un decreto no puede derogar la Ley de Contrato de Trabajo 20.744.
+      </div>
+    </section>
+
+    <!-- 10 CONSTITUCION -->
+    <section id="constitucion">
+      <h2 class="sec"><span class="num">10</span>La Constitución Nacional</h2>
+      <p>Una Constitución <b>es una ley</b>, pero la más importante del Estado de derecho. Prevalece sobre todas las demás y cumple <b>dos funciones esenciales</b>:</p>
+
+      <div class="grid g2">
+        <div class="card" style="border-top:4px solid var(--accent2)"><b>①</b> Reconocer <b>derechos</b> a los ciudadanos <p style="margin:.3em 0 0;font-size:.9rem;color:var(--muted)">No "otorga": <b>reconoce</b> facultades propias de la persona.</p></div>
+        <div class="card" style="border-top:4px solid var(--accent)"><b>②</b> Organizar jurídicamente el <b>Estado</b> <p style="margin:.3em 0 0;font-size:.9rem;color:var(--muted)">Democracia representativa, republicana y federal.</p></div>
+      </div>
+      <p>La dicta o reforma un órgano especial (<b>Convención Constituyente</b>), previa ley del Congreso con mayoría de <b>2/3</b> que declara la necesidad de reforma (art. 30 CN).</p>
+
+      <div class="callout story">
+        <span class="ic">📜</span>
+        <span class="tag story">Historia — corregí el mito</span><br>
+        No fue primera la <b>Carta Magna (1215)</b> del rey Juan sin Tierra: solo reconocía derechos a los <b>nobles</b>, no al pueblo. La <b>primera Constitución de Occidente</b> es el <b>Fuero de León de 1017</b>, de Alfonso V el Noble: reconocía derechos a la <b>gente común</b>. El constitucionalismo moderno arranca con <b>EE.UU. 1787</b>.
+      </div>
+
+      <details>
+        <summary>Constitucionalismo argentino — hitos <span class="chev">›</span></summary>
+        <div class="details-body">
+          <ul>
+            <li>Ensayos previos: <b>1815, 1819, 1824</b>.</li>
+            <li><b>1853</b>: sanción liberal y federal (tras la caída de Rosas ante Urquiza).</li>
+            <li><b>1860</b>: incorporación de Buenos Aires.</li>
+            <li><b>1957</b>: se agrega el <b>art. 14 bis</b> (derechos sociales).</li>
+            <li><b>1994</b>: reforma clave (nuevo perfil de la Carta Magna).</li>
+          </ul>
+        </div>
+      </details>
+
+      <div class="callout key">
+        <span class="ic">🌐</span>
+        <span class="tag key">Reforma de 1994 — lo más importante</span><br>
+        Cambió la <b>jerarquía de los tratados internacionales</b>: antes valían igual que las leyes; ahora están <b>por encima de las leyes</b>, y ciertos tratados enumerados en el <b>art. 75 inc. 22</b> tienen <b>jerarquía constitucional</b>. Se pueden sumar más con el voto de <b>2/3</b> de cada Cámara.
+      </div>
+    </section>
+
+    <!-- 11 LEY -->
+    <section id="ley">
+      <h2 class="sec"><span class="num">11</span>La Ley y su proceso de sanción</h2>
+
+      <div class="grid g2">
+        <div class="card"><b style="color:var(--accent2)">Ley en sentido MATERIAL</b><p style="margin:.3em 0 0">La <b>materia</b> que regula; el sustrato sobre el que dispone.</p></div>
+        <div class="card"><b style="color:var(--accent)">Ley en sentido FORMAL</b><p style="margin:.3em 0 0">El <b>modo</b> en que se sanciona y se vuelve obligatoria.</p></div>
+      </div>
+
+      <p>La <b>ley en sentido estricto</b> la dicta el <b>Congreso</b> (Diputados = ciudadanos; Senadores = provincias + CABA, 3 por cada una).</p>
+
+      <h3>Circuito de sanción (art. 77 y ss. CN)</h3>
+      <div class="card">
+        <p style="margin:0"><b>1.</b> Iniciativa (Diputados, Senadores, PEN o iniciativa popular) → <b>2.</b> Comisión emite dictamen → <b>3.</b> Cámara de origen aprueba (<b>media sanción</b>) → <b>4.</b> Cámara revisora: aprueba / rechaza / modifica → <b>5.</b> Al PEN.</p>
+      </div>
+
+      <details>
+        <summary>Art. 81 CN — juego entre Cámaras <span class="chev">›</span></summary>
+        <div class="details-body">
+          <p>Un proyecto <b>desechado totalmente</b> por una Cámara no puede repetirse ese año. Ninguna Cámara puede desechar totalmente un proyecto propio ya enmendado por la revisora. Las adiciones/correcciones se aprueban por <b>mayoría absoluta</b> o <b>2/3</b> de los presentes, y eso define si la Cámara de origen puede insistir en su redacción original.</p>
+        </div>
+      </details>
+      <details>
+        <summary>Promulgación y veto (art. 83 CN) <span class="chev">›</span></summary>
+        <div class="details-body">
+          <p>El PEN puede <b>promulgar</b> (decreto autónomo + publicación en el Boletín Oficial) o <b>vetar</b>. Si veta, vuelve a la Cámara de origen; si ambas Cámaras insisten por <b>2/3</b>, el proyecto es ley. Debate sobre veto <b>total</b> (interpretación estricta) vs. <b>parcial</b>.</p>
+        </div>
+      </details>
+    </section>
+
+    <!-- 12 DECRETOS -->
+    <section id="decretos">
+      <h2 class="sec"><span class="num">12</span>Decretos, resoluciones y disposiciones</h2>
+      <p>El <b>decreto</b> es el medio de expresión del Poder Ejecutivo. Hay <b>cuatro tipos</b>:</p>
+
+      <div class="deck">
+        <div class="dcard">
+          <h4>① Autónomos</h4>
+          <p style="margin:0;font-size:.92rem">Función propia de administración (art. 99 CN). No dependen de una ley previa.</p>
+        </div>
+        <div class="dcard">
+          <h4>② Delegados</h4>
+          <p style="margin:0;font-size:.92rem">Dictados por <b>delegación del Congreso</b>: la ley manda al PEN definir lo que ella no define.</p>
+        </div>
+        <div class="dcard">
+          <h4>③ Reglamentarios</h4>
+          <p style="margin:0;font-size:.92rem">Reglamentan cómo aplicar las leyes <b>sin alterar su espíritu</b> (art. 99 inc. 2 CN).</p>
+        </div>
+        <div class="dcard">
+          <h4>④ De Necesidad y Urgencia (DNU)</h4>
+          <p style="margin:0;font-size:.92rem">Sobre materia de ley, por urgencia. <b>Prohibidos</b> en materia penal, tributaria, electoral y partidos. Control de la <b>Comisión Bicameral Permanente</b> (art. 99 inc. 3 CN).</p>
+        </div>
+      </div>
+
+      <div class="callout mem">
+        <span class="ic">🧷</span>
+        <span class="tag mem">Truco: "A-D-R-U"</span><br>
+        <b>A</b>utónomos · <b>D</b>elegados · <b>R</b>eglamentarios · de necesidad y <b>U</b>rgencia. Recordá que el <b>DNU no puede</b> tocar 4 materias: <b>PENAL, TRIBUTARIA, ELECTORAL y PARTIDOS</b> (mnemónico: <i>"Pobres Tortugas En Peligro"</i>).
+      </div>
+
+      <table>
+        <tr><th>Norma</th><th>Quién la dicta</th><th>Requisitos</th></tr>
+        <tr><td><b>Resolución</b></td><td>Un <b>Ministro</b> del PEN</td><td>No requiere firma del Presidente; basta la del ministro.</td></tr>
+        <tr><td><b>Disposición</b></td><td><b>Secretarios</b> de ministerios o entes autárquicos</td><td>Menor relevancia dentro de la función administrativa.</td></tr>
+      </table>
+    </section>
+
+    <!-- 13 CONTROL -->
+    <section id="control">
+      <h2 class="sec"><span class="num">13</span>Control de constitucionalidad</h2>
+      <p>¿Cómo se decide si una norma viola la Constitución? Hay <b>dos sistemas</b>:</p>
+
+      <table>
+        <tr><th>Europeo / Continental</th><th>Anglosajón / Difuso</th></tr>
+        <tr>
+          <td>Un <b>tribunal constitucional único</b> evalúa la constitucionalidad. Efecto <b>general</b> (para todos los casos).</td>
+          <td><b>Cada juez</b>, de cualquier fuero y jurisdicción, evalúa en el caso concreto. Efecto <b>particular</b> (solo ese caso).</td>
+        </tr>
+      </table>
+
+      <div class="callout key">
+        <span class="ic">🇦🇷</span>
+        <span class="tag key">El caso argentino (mixto)</span><br>
+        Para las <b>leyes en general</b> se asume el sistema <b>continental</b>, pero para <b>interpretar la Constitución</b> (y por ende el control de constitucionalidad) se usa el <b>difuso</b>: el control está en cabeza de <b>cada juez</b>. En la práctica, la <b>Corte Suprema</b> funciona como tribunal constitucional (su jurisprudencia termina siendo seguida por vía de unificación).
+      </div>
+    </section>
+
+    <!-- REPASO -->
+    <section id="repaso">
+      <h2 class="sec"><span class="num">✦</span>Repaso relámpago</h2>
+      <p>Tapá mentalmente la respuesta y tratá de contestar antes de tocar la tarjeta. Recuperar la información de memoria (no releerla) es lo que fija el aprendizaje.</p>
+
+      <div class="fc"><div class="q">1. ¿Cuál es el analogado principal de "derecho"? <span class="hint">(tocá para ver)</span></div><div class="a">Lo justo / la propia cosa justa. De ahí derivan la norma (derecho objetivo) y la potestad (derecho subjetivo).</div></div>
+      <div class="fc"><div class="q">2. ¿De qué palabra latina viene "derecho" y qué significa?</div><div class="a"><i>Directus</i> ("lo dirigido"), de <i>dirigere</i> = dirigir. Idea de rectitud: en línea recta, sin desviación. (Los romanos usaban <i>jus</i>.)</div></div>
+      <div class="fc"><div class="q">3. ¿Qué distingue al derecho público del privado?</div><div class="a">La participación del <b>Estado</b> en la relación jurídica. Público = el Estado es parte. Privado = solo particulares.</div></div>
+      <div class="fc"><div class="q">4. Nombrá las 4 fuentes formales del derecho.</div><div class="a">Ley, Costumbre, Jurisprudencia y Doctrina. ("L-C-J-D").</div></div>
+      <div class="fc"><div class="q">5. ¿Qué hay en el vértice de la pirámide de Kelsen y quién la ideó?</div><div class="a">La Constitución Nacional (+ tratados del art. 75 inc. 22). La ideó Hans Kelsen. Norma inferior no puede contradecir a la superior (arts. 28, 31, 75 inc. 22).</div></div>
+      <div class="fc"><div class="q">6. Las 2 funciones esenciales de la Constitución.</div><div class="a">Reconocer derechos a los ciudadanos y organizar jurídicamente el Estado.</div></div>
+      <div class="fc"><div class="q">7. ¿Cuál fue la primera Constitución de Occidente?</div><div class="a">El Fuero de León de 1017 (Alfonso V), no la Carta Magna de 1215 (que solo beneficiaba a los nobles).</div></div>
+      <div class="fc"><div class="q">8. ¿Qué cambió la reforma de 1994 con los tratados?</div><div class="a">Los puso por encima de las leyes; algunos (art. 75 inc. 22) tienen jerarquía constitucional. Se suman más con 2/3 de cada Cámara.</div></div>
+      <div class="fc"><div class="q">9. Los 4 tipos de decreto y qué materias NO puede tocar un DNU.</div><div class="a">Autónomos, Delegados, Reglamentarios y de Necesidad y Urgencia. El DNU no puede regular: penal, tributaria, electoral ni partidos políticos.</div></div>
+      <div class="fc"><div class="q">10. ¿Qué sistema de control de constitucionalidad usa Argentina?</div><div class="a">Difuso: cada juez controla en el caso concreto (efecto particular). En la práctica la Corte Suprema unifica.</div></div>
+
+      <div class="callout tip" style="margin-top:20px">
+        <span class="ic">✅</span>
+        <span class="tag tip">Cierre</span><br>
+        Si respondiste 8/10 o más sin mirar, dominás la Unidad I. Volvé mañana y repetí solo las que fallaste: <b>repaso espaciado</b>.
+      </div>
+    </section>
+
+    <div class="foot">
+      Legislación Profesional · Unidad I — El Derecho · Guía de estudio<br>
+      Diseñada con técnicas de aprendizaje basadas en evidencia: recuperación activa, codificación dual, fragmentación y elaboración.
+    </div>
+  </main>
+</div>
+
+<button class="backtop" id="backtop" title="Volver arriba">↑</button>
+
+<script>
+  // Progress bar
+  const pbar=document.getElementById('pbar');
+  const backtop=document.getElementById('backtop');
+  window.addEventListener('scroll',()=>{
+    const h=document.documentElement;
+    const scrolled=(h.scrollTop)/(h.scrollHeight-h.clientHeight)*100;
+    pbar.style.width=scrolled+'%';
+    backtop.classList.toggle('show',h.scrollTop>500);
+  });
+  backtop.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
+
+  // Scrollspy
+  const links=[...document.querySelectorAll('#nav a')];
+  const sections=links.map(a=>document.querySelector(a.getAttribute('href'))).filter(Boolean);
+  const spy=new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){
+        links.forEach(l=>l.classList.remove('active'));
+        const active=links.find(l=>l.getAttribute('href')==='#'+e.target.id);
+        if(active)active.classList.add('active');
+      }
+    });
+  },{rootMargin:'-40% 0px -55% 0px'});
+  sections.forEach(s=>spy.observe(s));
+
+  // Flashcards
+  document.querySelectorAll('.fc').forEach(c=>{
+    c.addEventListener('click',()=>c.classList.toggle('open'));
+  });
+</script>
+</body>
+</html>
